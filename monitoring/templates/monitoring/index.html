@@ -1,0 +1,24 @@
+{% extends "monitoring/base.html" %}
+
+{% block content %}
+<h2>Список пристроїв</h2>
+
+<form method="get" action="{% url 'monitoring:index' %}">
+    <label for="q">Пошук за назвою:</label>
+    <input type="text" id="q" name="q" value="{{ q }}">
+    <button type="submit">Шукати</button>
+    {% if q %}
+        <a href="{% url 'monitoring:index' %}">Скинути</a>
+    {% endif %}
+</form>
+
+<ul>
+{% for device in devices %}
+    <li>
+        <a href="{% url 'monitoring:detail' device.pk %}">{{ device.name }}</a> ({{ device.serial }})
+    </li>
+{% empty %}
+    <li>Пристроїв немає</li>
+{% endfor %}
+</ul>
+{% endblock %}

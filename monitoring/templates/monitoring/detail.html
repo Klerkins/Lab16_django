@@ -1,0 +1,9 @@
+{% extends "monitoring/base.html" %}
+
+{% block title %}{{ device.name }}{% endblock %}
+
+{% block content %}
+<h2>{{ device.name }}</h2>
+<p><strong>Серійний номер:</strong> {{ device.serial }}</p>
+<p><a href="{% url 'monitoring:index' %}">← Назад до списку</a></p>
+{% endblock %}

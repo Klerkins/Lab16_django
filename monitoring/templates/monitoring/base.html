@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Моніторинг: Теплиця розсади{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'monitoring:index' %}">Моніторинг обладнання — Теплиця розсади</a></h1>
+        <hr>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
