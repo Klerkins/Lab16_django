@@ -5,5 +5,31 @@
 {% block content %}
 <h2>{{ device.name }}</h2>
 <p><strong>Серійний номер:</strong> {{ device.serial }}</p>
+<p>
+    <strong>Паспорт:</strong>
+    {% if device.passport %}
+        {{ device.passport.location }}
+    {% else %}
+        паспорт відсутній
+    {% endif %}
+</p>
+<p>
+    <strong>Мітки:</strong>
+    {% for tag in device.tags.all %}
+        {{ tag.name }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        немає міток
+    {% endfor %}
+</p>
+
+<h3>Історія вимірювань (від найновішого)</h3>
+<ul>
+{% for m in measurements %}
+    <li>{{ m.temperature }} °C — {{ m.measured_at|date:"Y-m-d H:i:s T" }}</li>
+{% empty %}
+    <li>немає даних</li>
+{% endfor %}
+</ul>
+
 <p><a href="{% url 'monitoring:index' %}">← Назад до списку</a></p>
 {% endblock %}

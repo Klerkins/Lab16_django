@@ -15,7 +15,14 @@
 <ul>
 {% for device in devices %}
     <li>
-        <a href="{% url 'monitoring:detail' device.pk %}">{{ device.name }}</a> ({{ device.serial }})
+        <a href="{% url 'monitoring:detail' device.pk %}">{{ device.name }}</a> ({{ device.serial }}) —
+        вимірювань: {{ device.measurements_count }},
+        середня температура:
+        {% if device.avg_temperature is not None %}
+            {{ device.avg_temperature|floatformat:2 }} °C
+        {% else %}
+            немає даних
+        {% endif %}
     </li>
 {% empty %}
     <li>Пристроїв немає</li>
