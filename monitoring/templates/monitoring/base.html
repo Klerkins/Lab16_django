@@ -7,6 +7,10 @@
 <body>
     <header>
         <h1><a href="{% url 'monitoring:index' %}">Моніторинг обладнання — Теплиця розсади</a></h1>
+        <nav>
+            <a href="{% url 'monitoring:index' %}">Пристрої</a> |
+            <a href="{% url 'monitoring:measurement_new' %}">Додати вимірювання</a>
+        </nav>
         <hr>
     </header>
     <main>

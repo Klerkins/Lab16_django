@@ -1,0 +1,15 @@
+{% extends "monitoring/base.html" %}
+
+{% block title %}Нове вимірювання{% endblock %}
+
+{% block content %}
+<h2>Додати вимірювання температури</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Зберегти</button>
+</form>
+
+<p><a href="{% url 'monitoring:index' %}">← Назад до списку</a></p>
+{% endblock %}
